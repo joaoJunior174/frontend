@@ -1,0 +1,696 @@
+/* Magento 2 Admin structure + Mercado Pago palette */
+:root {
+  --mp-navy: #0a2540;
+  --mp-navy-light: #123456;
+  --mp-primary: #009ee3;
+  --mp-primary-dark: #007eb5;
+  --mp-accent: #00bcff;
+  --mp-ml-blue: #3483fa;
+  --mp-yellow: #ffe600;
+  --mp-success: #00a650;
+  --mp-warning: #f73;
+  --mp-danger: #f23d4f;
+  --sidebar-width: 88px;
+  --sidebar-expanded: 240px;
+  --header-height: 56px;
+  --content-bg: #f0f0f0;
+  --border: #adadad;
+  --text: #303030;
+  --text-muted: #666;
+  --white: #fff;
+  --font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--content-bg);
+}
+
+a {
+  color: var(--mp-ml-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Login */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--mp-navy) 0%, #0d47a1 50%, var(--mp-primary) 100%);
+  padding: 24px;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(10, 37, 64, 0.35);
+  padding: 40px 36px;
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-logo img,
+.login-logo-img {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.login-panel h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  text-align: center;
+  color: var(--mp-navy);
+}
+
+.login-panel .subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+/* Admin shell (Magento page-wrapper) */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-menu {
+  width: var(--sidebar-width);
+  background: var(--mp-navy);
+  color: var(--white);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 900;
+  transition: width 0.2s;
+}
+
+.admin-menu:hover {
+  width: var(--sidebar-expanded);
+}
+
+.menu-logo {
+  min-height: 72px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.menu-logo .logo-full,
+.menu-logo .logo-icon {
+  object-fit: contain;
+}
+
+.menu-logo .logo-full {
+  display: none;
+  height: 52px;
+  width: auto;
+  max-width: calc(var(--sidebar-expanded) - 20px);
+}
+
+.menu-logo .logo-icon {
+  display: block;
+  height: 52px;
+  width: 52px;
+  max-width: calc(var(--sidebar-width) - 16px);
+}
+
+.admin-menu:hover .menu-logo {
+  background: var(--white);
+  justify-content: flex-start;
+  padding-left: 14px;
+}
+
+.admin-menu:hover .menu-logo .logo-icon {
+  display: none;
+}
+
+.admin-menu:hover .menu-logo .logo-full {
+  display: block;
+}
+
+.menu-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  white-space: nowrap;
+  border-left: 4px solid transparent;
+  transition: background 0.15s, border-color 0.15s, padding 0.2s;
+}
+
+.menu-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.menu-item:hover {
+  background: var(--mp-navy-light);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.menu-item:hover .menu-item-icon {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-item.active {
+  background: rgba(0, 158, 227, 0.2);
+  border-left-color: var(--mp-accent);
+  color: var(--white);
+}
+
+.menu-item.active .menu-item-icon {
+  background: rgba(0, 188, 255, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 188, 255, 0.5);
+}
+
+.menu-item span.label {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.2s, width 0.2s;
+}
+
+.admin-menu:hover .menu-item {
+  justify-content: flex-start;
+  padding: 12px 16px 12px 12px;
+}
+
+.admin-menu:hover .menu-item span.label {
+  width: auto;
+  opacity: 1;
+}
+
+.admin-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-header {
+  height: var(--header-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--mp-navy);
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.page-content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* Magento page-main blocks */
+.admin__page-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.admin__page-section-title {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 16px;
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin__page-section-content {
+  padding: 16px;
+}
+
+/* Buttons - Magento action-* */
+.action-default,
+button.action-default {
+  background: #e3e3e3;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+.action-default:hover {
+  background: #dbdbdb;
+}
+
+.action-primary,
+button.action-primary {
+  background: var(--mp-primary);
+  border: 1px solid var(--mp-primary-dark);
+  color: var(--white);
+  padding: 7px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+.action-primary:hover {
+  background: var(--mp-primary-dark);
+}
+
+.action-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* Forms */
+.admin__field {
+  margin-bottom: 16px;
+}
+
+.admin__field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.admin__field-label.required::after {
+  content: ' *';
+  color: var(--mp-danger);
+}
+
+.admin__control-text,
+.admin__control-select,
+.admin__control-textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.admin__control-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Data grid - Magento table */
+.data-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-grid th {
+  background: #f8f8f8;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-grid td {
+  border: 1px solid #e3e3e3;
+  padding: 10px 12px;
+  background: var(--white);
+  vertical-align: middle;
+}
+
+.data-grid tbody tr:hover td {
+  background: #f5f5f5;
+}
+
+.data-grid .col-actions {
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.status-processing {
+  background: #e5f6fd;
+  color: #006bb4;
+}
+
+.status-complete {
+  background: #e5f7e9;
+  color: var(--mp-success);
+}
+
+.status-pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.status-open {
+  background: #fff8e1;
+  color: #f57c00;
+}
+
+.status-resolved {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.priority-1 {
+  color: var(--mp-danger);
+  font-weight: 700;
+}
+
+/* Dashboard widgets - Magento dashboard */
+.dashboard-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dashboard-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--mp-primary), var(--mp-accent));
+}
+
+.dashboard-tile .tile-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--mp-navy);
+  line-height: 1.2;
+}
+
+.dashboard-tile .tile-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.dashboard-tile .tile-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.15;
+  color: var(--mp-primary);
+}
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Messages */
+.message {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid;
+  font-size: 13px;
+}
+
+.message-error {
+  background: #fef0f0;
+  border-color: var(--mp-danger);
+  color: #a40000;
+}
+
+.message-success {
+  background: #e8f5e9;
+  border-color: var(--mp-success);
+  color: #1b5e20;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--white);
+  border: 1px solid var(--border);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+}
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: flex-end;
+}
+
+.filters-bar .admin__field {
+  margin-bottom: 0;
+}
+
+.filters-bar .admin__control-text {
+  max-width: 200px;
+}
+
+.modal--wide {
+  max-width: 720px;
+}
+
+.conversation-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.conversation-message {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.conversation-message--buyer {
+  background: #f5f8fc;
+  border-left: 4px solid var(--mp-ml-blue);
+}
+
+.conversation-message--seller {
+  background: #eef9fe;
+  border-left: 4px solid var(--mp-primary);
+  margin-left: 24px;
+}
+
+.conversation-message p {
+  margin: 6px 0 0;
+}
+
+.conversation-message time {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.conversation-role {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.conversation-block {
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--white);
+}
+
+.conversation-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.conversation-block-header .text-muted {
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .admin-menu {
+    width: var(--sidebar-width);
+  }
+
+  .admin-menu:hover {
+    width: var(--sidebar-width);
+  }
+
+  .admin-menu .menu-item span.label {
+    display: none;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+
+  .page-header {
+    padding: 0 16px;
+  }
+
+  .data-grid {
+    display: block;
+    overflow-x: auto;
+  }
+}
