@@ -76,11 +76,14 @@ export default function CatalogProductsPage() {
 
   const handleUnassign = async (product) => {
     if (!window.confirm(`Remover "${product.name}" deste catálogo?`)) return;
+    setError('');
     try {
       await api.unassignProductFromCatalog(catalogId, product.id);
-      load();
+      await load();
     } catch (err) {
-      window.alert(err.data?.message || err.message);
+      const msg = err.data?.message || err.message || 'Falha ao desassociar produto';
+      setError(msg);
+      window.alert(msg);
     }
   };
 
@@ -100,6 +103,7 @@ export default function CatalogProductsPage() {
           </button>
         </div>
         <div className="admin__page-section-content">
+          {error && <div className="message message-error" style={{ marginBottom: 12 }}>{error}</div>}
           <div className="filters-bar">
             <div className="admin__field">
               <label className="admin__field-label">Nome</label>

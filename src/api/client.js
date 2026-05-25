@@ -136,17 +136,20 @@ export const api = {
 
 
   listOrders: (params = {}) => {
-
     const q = new URLSearchParams();
-
     if (params.page != null) q.set('page', params.page);
-
     if (params.size != null) q.set('size', params.size);
-
     if (params.sort) params.sort.forEach((s) => q.append('sort', s));
-
+    if (params.status) {
+      const statuses = Array.isArray(params.status) ? params.status : [params.status];
+      statuses.filter(Boolean).forEach((s) => q.append('status', s));
+    }
+    if (params.buyer) q.set('buyer', params.buyer);
+    if (params.buyerEmail) q.set('buyerEmail', params.buyerEmail);
+    if (params.createdFrom) q.set('createdFrom', params.createdFrom);
+    if (params.createdTo) q.set('createdTo', params.createdTo);
+    if (params.incrementId) q.set('incrementId', params.incrementId);
     return apiRequest(`/orders?${q}`);
-
   },
 
 
@@ -224,9 +227,14 @@ export const api = {
 
 
 
-  unassignProductFromCatalog: (catalogId, productId) =>
-
-    apiRequest(`/catalogs/${catalogId}/products/${productId}`, { method: 'DELETE' }),
+  unassignProductFromCatalog: (catalogId, productId) => {
+    const catalogIdNum = Number(catalogId);
+    const productIdNum = Number(productId);
+    if (!Number.isFinite(catalogIdNum) || !Number.isFinite(productIdNum)) {
+      return Promise.reject(Object.assign(new Error('Catálogo ou produto inválido'), { status: 400 }));
+    }
+    return apiRequest(`/catalogs/${catalogIdNum}/products/${productIdNum}`, { method: 'DELETE' });
+  },
 
 
 
